@@ -35,6 +35,7 @@
   </div>
 </section>
 <!-- Listing -->
+{% include 'partials/_alert.html' %}
 <section id="listing" class="py-4">
   <div class="container">
     <a href="{% url 'listings:index' %}" class="btn btn-light mb-4"
@@ -224,6 +225,7 @@
             name="chef_email"
             value="{{listing.chef.email}}"
           />
+          <input type="hidden" name="chef_name" value="{{listing.chef.name}}" />
           <div class="form-group">
             <label for="property_name" class="col-form-label"
               >Restaurant:</label
