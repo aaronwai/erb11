@@ -11,6 +11,7 @@ from listings.models import Listing
 # Create your views here.
 def index(request):
     listings = Listing.objects.order_by("-list_date").filter(is_published=True)[:3]
+    top_rated = Listing.objects.order_by("-rating").filter(is_published=True)[:3]
     current_time = timezone.localtime().time()
     context = {
         "listings": listings,
@@ -18,6 +19,7 @@ def index(request):
         "district_choices": district_choices,
         "cuisine_choices": cuisine_choices,
         "price_choices": price_choices,
+        "top_rated": top_rated,
     }
     return render(request, "pages/index.html", context)
 
