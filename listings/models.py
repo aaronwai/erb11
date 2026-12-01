@@ -7,6 +7,13 @@ from chefs.models import Chef
 from .choices import cuisine_choices, district_choices
 
 
+class Menu(models.Model):
+    food = models.CharField(max_length=200)
+
+    def __str__(self):
+        return self.food
+
+
 # Create your models here.
 class Listing(models.Model):
     chef = models.ForeignKey(Chef, on_delete=models.DO_NOTHING)
@@ -19,7 +26,7 @@ class Listing(models.Model):
         max_length=50, choices=cuisine_choices.items(), default=""
     )
     description = models.TextField(blank=True)
-    specialty = models.CharField(max_length=50)
+    specialty = models.ManyToManyField(Menu, blank=True)
     room_type = models.CharField(max_length=50)
     has_wifi = models.BooleanField(default=True)
     has_delivery = models.BooleanField(default=False)
