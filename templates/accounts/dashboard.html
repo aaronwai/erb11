@@ -1,6 +1,9 @@
 <!-- prettier-ignore-->
 {% extends "base.html" %} 
 {% load static %}
+{% block title %}
+{{user.username}}
+{% endblock %}
 {% block content %}
 <!-- prettier-ignore-->
 <section id="showcase-inner" class="py-5 text-white">

@@ -1,6 +1,7 @@
 from datetime import time
 
 from django.db import models
+from taggit.managers import TaggableManager
 
 from chefs.models import Chef
 
@@ -27,7 +28,7 @@ class Listing(models.Model):
     )
     description = models.TextField(blank=True)
     specialty = models.ManyToManyField(Menu, blank=True)
-    room_type = models.CharField(max_length=50)
+    room_type = TaggableManager(verbose_name="Rooms", blank=True)
     has_wifi = models.BooleanField(default=True)
     has_delivery = models.BooleanField(default=False)
     rating = models.FloatField(default=0.0)
@@ -48,5 +49,12 @@ class Listing(models.Model):
     is_published = models.BooleanField(default=True)
     list_date = models.DateTimeField(auto_now_add=True)
 
+    class Meta:
+        ordering = ["-list_date"]
+        indexes = [models.Index(fields=["list_date"])]
+
     def __str__(self):
         return self.title
+
+    def tag_list(self):
+        return ", ".join([tag.name for tag in self.room_type.all()])

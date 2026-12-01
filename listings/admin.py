@@ -1,6 +1,7 @@
 from django import forms
 from django.contrib import admin
 from django.contrib.admin.widgets import FilteredSelectMultiple
+from taggit.forms import TagWidget
 
 from .models import Listing, Menu
 
@@ -16,6 +17,13 @@ class ListingAdminForm(forms.ModelForm):
         required=False,
         label="",
     )
+
+    class Meta:
+        model = Listing
+        fields = "__all__"
+        widgets = {
+            "room_type": TagWidget(),
+        }
 
 
 class ListingAdmin(admin.ModelAdmin):
@@ -35,7 +43,7 @@ class ListingAdmin(admin.ModelAdmin):
     show_facets = admin.ShowFacets.ALWAYS
 
     def get_queryset(self, request):
-        return super().get_queryset(request).prefetch_related("specialty")
+        return super().get_queryset(request).prefetch_related("specialty", "room_type")
 
     def display_specialty(self, obj):
         return (

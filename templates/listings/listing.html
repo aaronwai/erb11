@@ -2,6 +2,9 @@
 {% extends "base.html" %} 
 {% load static %}
 {% load humanize %}
+{% block title %}
+{{listing.title | title}}
+{% endblock %}
 {% block content %}
 <!-- prettier-ignore-->
 <section id="showcase-inner" class="py-5 text-white">
@@ -167,6 +170,12 @@
         <div class="row mb-5">
           <div class="col-md-12">
             <h3 class="mb-3">Description</h3>
+            <!-- prettier-ignore -->
+            {% if listing.room_type.all %} 
+            {% for room_tag in listing.room_type.all %}
+            <!-- prettier-ignore -->
+            <span class="badge badge-success">{{room_tag.name | title}}</span>
+            {% endfor %} {% endif %}
             <p>{{listing.description}}</p>
           </div>
         </div>
